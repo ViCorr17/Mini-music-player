@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Music Player</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="player-container">
+    <div id="player-card" class="player-card">
+      <div class="album-wrapper">
+        <div class="album-art">
+          <img id="album-image" src="" alt="Album art" />
+        </div>
+        <div id="album-glow" class="album-glow"></div>
+      </div>
+
+      <div class="track-info">
+        <h2 id="track-title" class="track-title"></h2>
+        <p id="track-artist" class="track-artist"></p>
+      </div>
+
+      <div class="progress-section">
+        <span id="current-time" class="time-label">0:00</span>
+        <div id="progress-bar" class="progress-bar">
+          <div id="progress-fill" class="progress-fill">
+            <div class="progress-thumb"></div>
+          </div>
+        </div>
+        <span id="total-time" class="time-label">0:00</span>
+      </div>
+
+      <div class="controls">
+        <button id="skip-back-10" class="control-btn secondary skip-btn" aria-label="Skip backward 10 seconds">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M7 12a5 5 0 1 1 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M12 7h-2v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M5 12 3 9v6l2-3Z" fill="currentColor"/>
+          </svg>
+          <span class="skip-label">10</span>
+        </button>
+        <button id="prev-btn" class="control-btn secondary" aria-label="Previous track">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M6 5v14M18 6l-8 6 8 6V6Z" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+        </button>
+        <button id="play-btn" class="control-btn primary" aria-label="Play or pause">
+          <svg id="play-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <path d="M7 5l12 7-12 7V5Z" fill="currentColor"/>
+          </svg>
+          <svg id="pause-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/>
+          </svg>
+        </button>
+        <button id="next-btn" class="control-btn secondary" aria-label="Next track">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M18 19V5M6 18l8-6-8-6v12Z" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+        </button>
+        <button id="skip-forward-10" class="control-btn secondary skip-btn" aria-label="Skip forward 10 seconds">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M12 7a5 5 0 1 1-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M12 7h2v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="m19 12 2-3v6l-2-3Z" fill="currentColor"/>
+          </svg>
+          <span class="skip-label">10</span>
+        </button>
+      </div>
+
+      <div class="volume-section">
+        <button id="mute-btn" class="volume-btn" aria-label="Mute or unmute">
+          <svg id="volume-on" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M5 9v6h4l5 4V5L9 9H5Z" fill="currentColor"/>
+            <path d="M16 9.5a3.5 3.5 0 0 1 0 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <svg id="volume-off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M5 9v6h4l5 4V5L9 9H5Z" fill="currentColor"/>
+            <path d="m16 9 4 6m0-6-4 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <input id="volume-slider" type="range" min="0" max="100" value="75" class="volume-slider" />
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
